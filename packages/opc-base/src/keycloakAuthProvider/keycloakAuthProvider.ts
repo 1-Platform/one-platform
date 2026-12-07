@@ -16,7 +16,7 @@ export class OpKeycloakAuthProvider {
       checkLoginIframe: false,
     };
 
-    this._keycloak = Keycloak(keycloakOptions);
+    this._keycloak = new Keycloak(keycloakOptions);
     this._keycloak.onTokenExpired = () => {
       this._keycloak
         .updateToken(30)

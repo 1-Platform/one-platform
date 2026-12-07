@@ -1,6 +1,6 @@
 {
   "name": "@one-platform/opc-base",
-  "version": "1.2.0-beta",
+  "version": "1.2.1-beta.0",
   "description": "It contains shared components like layout, authentication provider for one platform",
   "main": "dist/opc-base.js",
   "module": "dist/opc-base.js",
@@ -73,7 +73,7 @@
     "@urql/core": "^2.3.3",
     "dayjs": "^1.10.6",
     "graphql": "^15.5.1",
-    "keycloak-js": "^14.0.0",
+    "keycloak-js": "25.0.6",
     "lit": "^2.0.0-rc.2",
     "subscriptions-transport-ws": "^0.9.19",
     "wonka": "^4.0.15"
