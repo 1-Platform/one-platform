@@ -2,12 +2,10 @@ import mongoose from 'mongoose';
 import logger from '../lib/logger';
 import { MONGO_URL } from './env';
 
-export const mongooseOpts = {
-  useNewUrlParser: true,
-  useCreateIndex: true,
-  useUnifiedTopology: true,
-  useFindAndModify: false,
-};
+// Preserve Mongoose 5 filter behavior when a filter contains fields outside the schema.
+mongoose.set('strictQuery', false);
+
+export const mongooseOpts = {};
 
 /* Retry Connection */
 async function connectWithRetry() {

@@ -35,7 +35,7 @@ jest.mock('../services/user-group', () => ({
 
 beforeAll(async () => {
   await setupMockDatabase();
-});
+}, 120_000);
 afterAll(async () => {
   await disconnectMockDatabase();
 });

@@ -37,10 +37,9 @@ mongoose.plugin((schema: any) => {
   mongoSchema.options.usePushEach = true;
   return mongoSchema;
 });
-mongoose.set('useNewUrlParser', true);
-mongoose.set('useFindAndModify', false);
-mongoose.set('useCreateIndex', true);
-mongoose.set('useUnifiedTopology', true);
+
+// Preserve Mongoose 5 filter behavior when a filter contains fields outside the schema.
+mongoose.set('strictQuery', false);
 
 /* Establishing mongodb connection */
 const dbCredentials = (process.env.DB_USER && process.env.DB_PASSWORD)
@@ -48,10 +47,7 @@ const dbCredentials = (process.env.DB_USER && process.env.DB_PASSWORD)
   : '';
 const dbConnection = `mongodb://${dbCredentials}${process.env.DB_PATH}/${process.env.DB_NAME}`;
 mongoose
-  .connect(dbConnection, {
-    useNewUrlParser: true,
-    useCreateIndex: true,
-  })
+  .connect(dbConnection)
   .catch(Logger.error);
 
 mongoose.connection.on('error', (error) => {

@@ -1,10 +1,10 @@
 /* eslint-disable class-methods-use-this */
 import { fetch } from 'cross-fetch';
 import { RedisPubSub } from 'graphql-redis-subscriptions';
-import Redis from 'ioredis';
+import Redis, { RedisOptions } from 'ioredis';
 import Logger from './lib/logger';
 
-const redisOptions: Redis.RedisOptions = {
+const redisOptions: RedisOptions = {
   host: process.env.REDIS_SERVICE_HOST,
   port: Number.parseInt(process.env.REDIS_SERVICE_PORT || '6379', 10),
   retryStrategy: (times: any) => Math.min(times * 50, 2000),

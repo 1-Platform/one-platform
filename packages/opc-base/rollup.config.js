@@ -19,6 +19,7 @@ const copyConfig = {
 
 const generalPlugins = [
   typescript({
+    include: ["./src/**/*.ts"],
     exclude: ["./src/**/*.test.ts"],
   }),
   minifyHTML(),

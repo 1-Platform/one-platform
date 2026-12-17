@@ -1,14 +1,17 @@
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import { mongoose, mongooseOpts } from '../../setup/database';
 
-const mongod = MongoMemoryServer.create();
+let mongod: MongoMemoryServer | undefined;
 
 export async function setupMockDatabase () {
-  const uri = (await mongod).getUri();
-
-  await mongoose.connect( uri, mongooseOpts );
+  mongod = await MongoMemoryServer.create();
+  await mongoose.connect( mongod.getUri(), mongooseOpts );
 }
 
 export async function disconnectMockDatabase () {
-  await mongoose.disconnect();
+  try {
+    await mongoose.disconnect();
+  } finally {
+    await mongod?.stop();
+  }
 }

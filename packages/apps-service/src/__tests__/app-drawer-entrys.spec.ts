@@ -36,7 +36,7 @@ jest.mock('../services/user-group', () => ({
 
 beforeAll(async () => {
   await setupMockDatabase();
-  await mongoose.connection.db.collection('projects').insert({
+  await mongoose.connection.db.collection('projects').insertOne({
     projectId,
     name: projectName,
     ownerId: userId,
@@ -49,11 +49,8 @@ beforeAll(async () => {
       ],
     },
   });
-});
+}, 120_000);
 afterAll(async () => {
-  await mongoose.connection.db.collection('projects').deleteOne({
-    projectId,
-  });
   await disconnectMockDatabase();
 });
 beforeEach(() => {

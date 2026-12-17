@@ -4,7 +4,7 @@ export default {
     '^.+\\.svg$': 'jest-svg-transformer',
   },
   moduleDirectories: ['node_modules', 'src'],
-  testEnvironment: '@happy-dom/jest-environment',
+  testEnvironment: 'jsdom',
   extensionsToTreatAsEsm: ['.ts'],
   globals: {
     'ts-jest': {

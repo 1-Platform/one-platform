@@ -1,7 +1,6 @@
-import { HttpClientModule } from '@angular/common/http';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { Apollo } from 'apollo-angular';
-import { HttpLinkModule } from 'apollo-angular-link-http';
 import { AppService } from './app.service';
 
 describe('AppService', () => {
@@ -10,8 +9,7 @@ describe('AppService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule( {
       imports: [
-        HttpClientModule,
-        HttpLinkModule
+        HttpClientTestingModule
       ],
       providers: [
         Apollo
